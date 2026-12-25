@@ -118,6 +118,7 @@ export const SKINS = {
   carmesi: { fill0: '#3a0f1c', fill1: '#561526', frame: C.white, inner: '#d9a0a8' },
   noche: { fill0: '#060607', fill1: '#121216', frame: C.white, inner: '#7c7c86' },
   menu: { fill0: C.blueDark, fill1: C.blue, frame: C.white, inner: C.silver },
+  alba: { fill0: '#5a3a2e', fill1: '#a8644a', frame: '#fff4e0', inner: '#ffc98a' },   // amanecer: durazno y crema
   psalmos: { fill0: '#070d26', fill1: '#14245a', frame: '#bfeaff', inner: '#3f8fc4' },   // azul catedral, marco cian de la sombra
   navidad: { fill0: '#06200f', fill1: '#0f3d1e', frame: '#f4f1e8', inner: '#c8263a' },  // verde pino con borde rojo
 };

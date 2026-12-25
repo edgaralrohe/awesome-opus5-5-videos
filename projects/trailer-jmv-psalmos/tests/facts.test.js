@@ -7,7 +7,8 @@ const facts = readFileSync(new URL('../FACTS.md', import.meta.url), 'utf8');
 const all = TEXTS_TL.map((x) => x.text).join(' \n ');
 
 test('cada dato en pantalla está en FACTS.md con 2 fuentes o más', () => {
-  assert.ok(FACTS.length >= 2);
+  assert.ok(FACTS.length >= 3);
+  assert.ok(FACTS.some((f) => f.screen === 'ALBA · 2018'), 'el dato de Alba');
   for (const f of FACTS) {
     assert.ok(all.includes(f.screen), `no sale en pantalla: ${f.screen}`);
     const row = facts.split('\n').find((l) => l.includes(`| ${f.id} |`));

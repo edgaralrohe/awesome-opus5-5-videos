@@ -12,6 +12,8 @@ const GAME = process.env.GAME || resolve(HERE, '../../../coloresruidosos.github.
 const { chromium } = createRequire(import.meta.url)('playwright');
 const JUNIO = '2027-06-15T12:00:00', DIC = '2026-12-20T12:00:00';
 export const CLIPS = [
+  { id: 'alba-pueblo', world: 'alba', level: 0, secs: 16, bot: 'alba', date: JUNIO },
+  { id: 'alba-feria', world: 'alba', level: 1, secs: 30, bot: 'alba', date: JUNIO },
   { id: 'nave', world: 'psalmos', level: 0, secs: 24, bot: '4-1', date: JUNIO },
   { id: 'coro', world: 'psalmos', level: 1, secs: 24, bot: '4-2', date: JUNIO },
   // Las correas atrapan a Pepe: se le deja quieto a su altura y, atrapado, alterna a ritmo humano (cada 9 pasos).
@@ -44,7 +46,7 @@ try {
     await page.clock.runFor(500);
     await page.evaluate(async ({ world, level, mode, bot }) => {
       const b = await import('/tests/bot.js');
-      window.__botFn = bot === '4-1' || bot === '4-2' ? b.makePsalmosBot(bot) : bot === 'sombra' ? b.makeSombraBot() : b.bot;
+      window.__botFn = bot === '4-1' || bot === '4-2' ? b.makePsalmosBot(bot) : bot === 'sombra' ? b.makeSombraBot() : bot === 'alba' ? b.albaBot : b.bot;
       if (bot === 'correas') {
         let lado = 'left';
         window.__botFn = (g) => {

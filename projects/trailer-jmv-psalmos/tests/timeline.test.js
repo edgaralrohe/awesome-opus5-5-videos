@@ -4,8 +4,8 @@ import { BPM, BEAT, DUR, SECS, CUTS, TEXTS_TL, SHOTS, readTime } from '../src/ti
 
 const BAR = 4 * BEAT;
 
-test('120 bpm y 32 s (16 compases)', () => {
-  assert.equal(BPM, 120); assert.equal(BEAT, 0.5); assert.equal(DUR, 32);
+test('120 bpm y 36 s (18 compases)', () => {
+  assert.equal(BPM, 120); assert.equal(BEAT, 0.5); assert.equal(DUR, 36);
 });
 
 test('las secciones van seguidas y empiezan en compás', () => {
@@ -33,12 +33,14 @@ test('las tomas de juego real cubren sin huecos hasta el cierre', () => {
   assert.equal(t, SECS.find((s) => s.id === 'cierre').t);
 });
 
-test('guion: abre con Psalmos, sus 3 niveles, Las correas (no «camisa»), y luego el Especial navideño', () => {
+test('guion: abre con Alba, luego Psalmos, sus 3 niveles, Las correas (no «camisa»), y luego el Especial navideño', () => {
   const tx = TEXTS_TL.map((x) => x.text);
-  assert.equal(SHOTS[0].clip, 'nave', 'gancho de juego real de Psalmos en el fotograma 0');
+  assert.equal(SHOTS[0].clip, 'alba-pueblo', 'gancho de juego real en Alba en el fotograma 0');
+  assert.ok(SHOTS.some((s) => s.clip === 'alba-feria'), 'Alba en la feria');
+  assert.ok(SHOTS.findIndex((s) => s.clip.startsWith('alba')) < SHOTS.findIndex((s) => s.clip === 'nave'), 'Alba antes que Psalmos');
   for (const c of ['nave', 'correas', 'esquina', 'museo-nav', 'carmesi-nav', 'noche-nav']) assert.ok(SHOTS.some((s) => s.clip === c), c);
   const order = (c) => SHOTS.findIndex((s) => s.clip === c);
   assert.ok(order('esquina') < order('museo-nav'), 'Psalmos antes que la Navidad');
-  for (const s of ['¡NUEVO! MUNDO 4', 'PSALMOS · 2019', 'CUIDADO CON LAS CORREAS', 'JEFA: LA SOMBRA', 'ESPECIAL NAVIDEÑO', 'DEL 1 DIC AL 6 ENE']) assert.ok(tx.includes(s), s);
+  for (const s of ['¡NUEVOS! MUNDOS 3 Y 4', 'MUNDO 3 · ALBA · 2018', 'MUNDO 4 · PSALMOS · 2019', 'CUIDADO CON LAS CORREAS', 'JEFA: LA SOMBRA', 'ESPECIAL NAVIDEÑO', 'DEL 1 DIC AL 6 ENE']) assert.ok(tx.includes(s), s);
   for (const s of tx) { assert.doesNotMatch(s, /CAMISA/); assert.doesNotMatch(s, /ALTERNÁ/); }
 });

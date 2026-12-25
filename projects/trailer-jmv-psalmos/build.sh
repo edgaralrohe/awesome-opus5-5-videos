@@ -15,6 +15,6 @@ node -e "import('./src/timeline.js').then(m=>require('fs').writeFileSync('out/ti
 cd "$LIB"
 node core/render/video.mjs "$HERE" --fps 24 --size 1080x1920 --workers 4 --out "$HERE/out/video.mp4"
 cd "$HERE"
-sh tools/master.sh out/video.mp4 out/mix.wav reel-psalmos-navidad.mp4
-ffmpeg -y -loglevel error -ss 28 -i reel-psalmos-navidad.mp4 -frames:v 1 -q:v 2 poster.jpg
-echo "listo: $HERE/reel-psalmos-navidad.mp4"
+sh tools/master.sh out/video.mp4 out/mix.wav reel-alba-psalmos-navidad.mp4
+ffmpeg -y -loglevel error -ss 32 -i reel-alba-psalmos-navidad.mp4 -frames:v 1 -q:v 2 poster.jpg
+echo "listo: $HERE/reel-alba-psalmos-navidad.mp4"

@@ -1,4 +1,6 @@
-# TREATMENT — Reel «Psalmos + Especial navideño» (9:16, 32 s)
+# TREATMENT — Reel «Alba, Psalmos y Especial navideño» (9:16, 36 s)
+
+> **v2 (25 dic 2026):** entra *Alba* (pedido de Edgar). El guion de abajo se recorre 8 s: 0–4 gancho en *Alba* («¡NUEVOS! MUNDOS 3 Y 4 / Y ESPECIAL NAVIDEÑO»); 4–8 *Alba* en la feria con la Maldita Rueda («MUNDO 3 · ALBA · 2018» / «UN PASEO AL AMANECER / SIN VIDAS: SIGUE ADELANTE»); 8–20 los 3 niveles de *Psalmos* («MUNDO 4 · PSALMOS · 2019» sobre 4-1); 20–30 la Navidad; 30–36 el cierre. La música abre en el pueblo con el arpegio en mi menor, sin batería, y la banda entra en *Psalmos*.
 
 ## 1. Tres estructuras posibles
 1. **Lista de novedades** («NUEVO: …, NUEVO: …»). Es clara pero plana: parece un registro de cambios.

@@ -139,23 +139,25 @@ def jingle(t0, t1, g=0.05):
         n = int(0.06 * SR); put(music, NOISE_S[:n] * np.exp(-np.arange(n) / SR * 60), t, g, 0.4)
         t += E8
 
-# 0–4: órgano y campana grave, sin batería.
-organ(0, 2, EMIN); bass(0, 2, EMIN, eighths=False); bell(0); bell(2, 47, 0.08)
-lead2(0, 2, [MOT_E], wave='p12', gain=0.06, half=True)
-for k in range(8): snare(3.0 + k * BEAT / 4, 0.06 + k * 0.02)          # redoble hacia los niveles
-# 4–16: entra la banda; en el jefe, el motivo una octava abajo y campana por compás.
-lead2(4, 6, [MOT_E, MOT_E2]); bass(4, 6, EMIN); arp(4, 6, EMIN); drums(4, 6); organ(4, 6, EMIN, 0.02)
-lead2(10, 2, [MOT_E2]); bass(10, 2, EMIN); arp(10, 2, EMIN); drums(10, 2)
-lead2(12, 2, [MOT_E], wave='p50', gain=0.09, oct=-12, vib=0.01); bass(12, 2, EMIN, gain=0.14); drums(12, 2); organ(12, 2, EMIN, 0.03)
-for t in (12, 14): bell(t, 40, 0.1)
-# 16–18: todo se corta a cascabel y glissando (ver eventos).
-# 18–26: Navidad en sol mayor, saltarina.
-lead2(18, 4, [MOT_G, MOT_G2], wave='p25', gain=0.1); bass(18, 4, GMAJ); arp(18, 4, GMAJ, wave='p12', gain=0.05, up=True); drums(18, 4, hats=False); jingle(18, 26)
-for k in range(8): snare(25.0 + k * BEAT / 4, 0.08 + k * 0.02)
-# 26–32: fanfarria y acorde final.
-lead2(26, 2, [MOT_G], wave='p50', gain=0.09); bass(26, 2, GMAJ); arp(26, 2, GMAJ, gain=0.05); drums(26, 2); jingle(26, 30, 0.04)
-for m in (67, 71, 74, 79): note(music, m, 30, 1.8, 'p25', 0.07, r=1.0)
-note(music, 43, 30, 1.8, 'tri', 0.18, r=1.0); kick(30, 0.3)
+# 0–8: Alba al amanecer, suave: arpegio y bajo a negras; el motivo a medio tiempo; sin batería.
+organ(0, 2, EMIN, 0.025); bass(0, 4, EMIN, eighths=False); bell(0, 52, 0.07)
+arp(0, 4, EMIN, wave='p12', gain=0.045, up=True)
+lead2(2, 3, [MOT_E], wave='p12', gain=0.06, half=True)
+for k in range(8): snare(7.0 + k * BEAT / 4, 0.06 + k * 0.02)          # redoble hacia Psalmos
+# 8–20: Psalmos, entra la banda; en el jefe, el motivo una octava abajo y campana por compás.
+bell(8, 40, 0.1)
+lead2(8, 4, [MOT_E, MOT_E2]); bass(8, 4, EMIN); arp(8, 4, EMIN); drums(8, 4); organ(8, 4, EMIN, 0.02)
+lead2(14, 2, [MOT_E2]); bass(14, 2, EMIN); arp(14, 2, EMIN); drums(14, 2)
+lead2(16, 2, [MOT_E], wave='p50', gain=0.09, oct=-12, vib=0.01); bass(16, 2, EMIN, gain=0.14); drums(16, 2); organ(16, 2, EMIN, 0.03)
+for t in (16, 18): bell(t, 40, 0.1)
+# 20–22: todo se corta a cascabel y glissando (ver eventos).
+# 22–30: Navidad en sol mayor, saltarina.
+lead2(22, 4, [MOT_G, MOT_G2], wave='p25', gain=0.1); bass(22, 4, GMAJ); arp(22, 4, GMAJ, wave='p12', gain=0.05, up=True); drums(22, 4, hats=False); jingle(22, 30)
+for k in range(8): snare(29.0 + k * BEAT / 4, 0.08 + k * 0.02)
+# 30–36: fanfarria y acorde final.
+lead2(30, 2, [MOT_G], wave='p50', gain=0.09); bass(30, 2, GMAJ); arp(30, 2, GMAJ, gain=0.05); drums(30, 2); jingle(30, 34, 0.04)
+for m in (67, 71, 74, 79): note(music, m, 34, 1.8, 'p25', 0.07, r=1.0)
+note(music, 43, 34, 1.8, 'tri', 0.18, r=1.0); kick(34, 0.3)
 
 # --- eco de 16 bits: dos tomas, realimentación 0,4 con paso bajo; estéreo cruzado ---
 def echo(x):
